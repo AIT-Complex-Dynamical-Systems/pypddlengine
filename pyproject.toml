@@ -1,0 +1,75 @@
+[project]
+name = "pypddlengine"
+version = "0.1.0"
+description = "A PDDL engine and MCP server for AI-driven planning exploration"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Kai Göbel", email = "kai.goebel@ait.ac.at"}
+]
+keywords = ["pddl", "planning", "ai", "mcp", "model-context-protocol", "automated-planning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "mcp>=0.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+experiments = [
+    "claude-agent-sdk>=0.1.0",
+    "anthropic>=0.50.0",
+    "python-dotenv>=1.0.0",
+]
+experiments-openai = [
+    "openai-agents>=0.0.1",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+pypddlengine = "pypddlengine.server:main"
+
+[project.urls]
+Homepage = "https://github.com/kgoe-ait/pypddlengine"
+Repository = "https://github.com/kgoe-ait/pypddlengine"
+Issues = "https://github.com/kgoe-ait/pypddlengine/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pypddlengine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = []
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
